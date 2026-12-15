@@ -1,18 +1,20 @@
 # Fases 2 e 3 — tarefas
 
-Versão 1.0 · 10/11/2026. Stack: Skip (goskip.dev) + Supabase. **Fase 2 (25 tasks) e fase 3 (17 tasks) liberadas.** A fase 1 (24/24) está em [05_entregas/fase-1](../05_entregas/fase-1/fase.md); o registro da F1-024 é o primeiro passo da F2-001.
+Versão 1.1 · 15/12/2026. Stack: Skip (goskip.dev) + Supabase. **Fase 2 (25 tasks) e fase 3 (17 tasks) liberadas.** A fase 1 (24/24) está em [05_entregas/fase-1](../05_entregas/fase-1/fase.md); o registro da F1-024 está em [f1-024-piloto-aceite.md](../05_entregas/fase-1/f1-024-piloto-aceite.md).
 
 Como executar: pegue a primeira task com todas as pré-condições `☑`. Antes de implementar, leia a SPEC inteira e faça as **perguntas ao cliente** marcadas para aquela task. Defina o cenário de teste antes do build, prove e só então marque `☑`. Status `☐` = planejada; `◐` = em andamento; `☑` = concluída com prova. Modelo no Maestro: **Pro** como padrão; **Ultra** para migração, RLS, RPC, Storage, Realtime e jobs.
+
+> **Nota de 15/12/2026:** F2-002 a F2-005 foram construídas em 26/11 junto com a refatoração de design (`src/app/shell.tsx` e `src/app/pages/*`), commitadas na v0.0.53 e **publicadas em produção só em 15/12** (v0.0.54). A conferência contra os critérios foi feita em 15/12 e o resultado está na coluna Status. `homes.tsx` deixou de ser roteado.
 
 ## Fase 2 — Triagem, portal da fábrica e acerto à vista
 
 | ID | Task | Dono | SPEC | Critério | Recorte da prova | Evidência esperada | Pré-condições | Status |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| F2-001 | Registrar a F1-024; *error boundary* e tipos gerados (L7, L9) | Implementação | [F2-01](specs/spec-f2-01-layout-usabilidade.md) | CA-F2-01-01 | S502/S505 | Erro forçado mostra mensagem + build falhando com campo errado | — | ☐ |
-| F2-002 | `AppShell` das telas logadas (L1, L8) | Implementação | [F2-01](specs/spec-f2-01-layout-usabilidade.md) | CA-F2-01-04 | S503 | Conferência no código (L1, L8) | F2-001 | ☐ |
-| F2-003 | Escala de texto e placa (L2, L3) | Implementação | [F2-01](specs/spec-f2-01-layout-usabilidade.md) | CA-F2-01-04 | S503 | Busca no código (L2) | F2-002 | ☐ |
-| F2-004 | Cards e barra de ações (L4) | Implementação | [F2-01](specs/spec-f2-01-layout-usabilidade.md) | CA-F2-01-03 | S504 | Conferência no código + teste do "Reabrir" | F2-003 | ☐ |
-| F2-005 | Dividir `homes.tsx`; resultado no lugar e busca fixa; aprovação (L5, L6, L10) | Implementação + Comboio | [F2-01](specs/spec-f2-01-layout-usabilidade.md) | CA-F2-01-02/05 | S501/S503 | Roteiro aprovado | F2-004 | ☐ |
+| F2-001 | Registrar a F1-024; *error boundary* e tipos gerados (L7, L9) | Implementação | [F2-01](specs/spec-f2-01-layout-usabilidade.md) | CA-F2-01-01 | S502/S505 | Erro forçado mostra mensagem + build falhando com campo errado | — | ☑ 15/12/2026 |
+| F2-002 | `AppShell` das telas logadas (L1, L8) | Implementação | [F2-01](specs/spec-f2-01-layout-usabilidade.md) | CA-F2-01-04 | S503 | Conferência no código (L1, L8) | F2-001 | ☑ 15/12/2026 |
+| F2-003 | Escala de texto e placa (L2, L3) | Implementação | [F2-01](specs/spec-f2-01-layout-usabilidade.md) | CA-F2-01-04 | S503 | Busca no código (L2) | F2-002 | ☑ 15/12/2026 |
+| F2-004 | Cards e barra de ações (L4) | Implementação | [F2-01](specs/spec-f2-01-layout-usabilidade.md) | CA-F2-01-03 | S504 | Conferência no código + teste do "Reabrir" | F2-003 | ◐ 15/12/2026 — a conferência final dos cards/barra de ações nas telas novas fica pendente |
+| F2-005 | Dividir `homes.tsx`; resultado no lugar e busca fixa; aprovação (L5, L6, L10) | Implementação + Comboio | [F2-01](specs/spec-f2-01-layout-usabilidade.md) | CA-F2-01-02/05 | S501/S503 | Roteiro aprovado | F2-004 | ◐ 15/12/2026 — telas separadas e busca fixa entregues; falta o roteiro de usabilidade aprovado pelo cliente |
 | F2-006 | Linha de base do schema; papéis logística, caixa, fábrica e telão + RLS | Implementação | [F2-02](specs/spec-f2-02-perfis-fabricas-triagem.md) | CA-F2-02-01 | S603/S604 | Baseline + testes RLS | F2-001 | ☐ |
 | F2-007 | Tipos de empresa, unidades e membros da fábrica | Implementação | [F2-02](specs/spec-f2-02-perfis-fabricas-triagem.md) | CA-F2-02-02 | S603 | SQL + testes | F2-006 | ☐ |
 | F2-008 | Modelo e abertura da triagem com cadastro operacional | Implementação | [F2-02](specs/spec-f2-02-perfis-fabricas-triagem.md) | CA-F2-02-03 | S601/S602 | Testes | F2-007 | ☐ |

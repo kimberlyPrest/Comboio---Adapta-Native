@@ -12,6 +12,7 @@
 - **Estado desejado:** cada fábrica tem o seu modelo de checklist; a logística executa item a item no celular, com foto; o sistema emite um laudo com data, hora, fotos e responsável.
 - **Decisões fechadas:** o checklist é **dado configurável**, não código (D9 deixa de bloquear o desenvolvimento); a não conformidade registra, fotografa e avisa a fábrica, mas **não bloqueia** entrada nem saída, porque quem decide é o contratante; o laudo emitido não é editado (correção gera um novo laudo que substitui o anterior).
 - **Modelo inicial** (citado pelo Jean em 18/09): parte elétrica e setas; sirene de ré; para-brisa sem trinca; emissão de poluentes; pneus; limpeza da carroceria, compatível com a carga anterior.
+- **Emenda de 16/12/2026 — checklist completo e extensível por empresa.** O Jean pediu que o checklist seja **completo** e que **cada empresa acrescente os seus itens**. O modelo deixou de ser uma lista de 6 itens e passou a 7 blocos com **42 itens base** (documentação, freios e direção, pneus/rodas/suspensão, parte elétrica e iluminação, cabine e visibilidade, carroceria e carga, meio ambiente e segurança), mais o **bloco H — Itens desta empresa**, preenchido pela própria fábrica. Entregue em `artifacts/checklist-triagem-comboio.docx`/`.pdf`.
 
 ## Resultado observável
 
@@ -28,6 +29,7 @@ A logística faz o checklist de um veículo no celular, com foto por item; se tu
 ## Dados e integrações
 
 - `checklist_templates(id, company_id, version, active, created_by)` e `checklist_template_items(id, template_id, order, label, requires_photo bool, help_text)`. Mudar o modelo cria uma nova versão; triagens antigas continuam apontando para a versão usada.
+- **Base comum + itens da empresa (emenda de 16/12):** cada item ganha `origem` ∈ {`comboio`, `empresa`} e `fixo bool`. Os **itens fixos** do bloco A (documentação e identificação) existem em toda versão de toda fábrica e não podem ser desativados. Os demais itens da base entram por padrão e a fábrica pode **desativar** no modelo dela. Os itens de origem `empresa` são criados pela própria fábrica e só aparecem no modelo dela. Assim, uma versão é sempre: base comum (menos os desativados) + itens próprios da empresa.
 - `checklist_runs(id, triage_id UNIQUE ativo, template_id, started_by, started_at, finished_at, result[aprovado,nao_conforme])`.
 - `checklist_answers(run_id, item_id, value[ok,nao_conforme,nao_se_aplica], note, photo_path)`. Para não conformidade, a nota é obrigatória; a foto é obrigatória quando o item exige.
 - Fotos no bucket privado `triagem/{triage_id}/…`, com acesso pela RLS da triagem (logística e a fábrica dona). Até 5 MB por foto, comprimida no celular. A retenção é definida antes do go-live (§9).
@@ -52,7 +54,7 @@ A logística faz o checklist de um veículo no celular, com foto por item; se tu
 
 ## Perguntas ao cliente (o agente pergunta antes de implementar)
 
-1. **Na F2-011:** "Podem me mandar o checklist de uma fábrica real (foto da folha ou lista dos itens)? Quais itens exigem foto?" Sem resposta, use o modelo inicial desta SPEC e marque-o como "modelo provisório".
+1. **Na F2-011 (revisada em 16/12):** o modelo base já está montado com 42 itens e o bloco da empresa. Falta **a folha real de cada fábrica**: "cada fábrica manda a lista de itens próprios dela e quais exigem foto". Sem essa lista, a fábrica entra com o modelo base completo e sem itens próprios.
 2. **Na F2-012:** "Por quanto tempo precisamos guardar as fotos do checklist?" Sem resposta, use 12 meses e registre em `04-Decisoes.md` como pendente de confirmação.
 3. **Na F2-014:** "A limpeza da carroceria gera um certificado separado, cobrado à parte, ou entra no laudo da triagem?" Até a resposta, a limpeza é um item do checklist e não é cobrada.
 
@@ -101,4 +103,4 @@ A logística faz o checklist de um veículo no celular, com foto por item; se tu
 
 | Data | Origem do sinal | Micro-spec/task | Motivo |
 | --- | --- | --- | --- |
-| — | Nenhuma | — | — |
+| 16/12/2026 | Pedido do Jean: "check list tem que ser completo, com a opção de adicionar mais detalhes a serem verificados, de acordo com cada empresa" | F2-011 | O modelo de 6 itens era insuficiente e não previa item próprio por empresa. Passou a 42 itens em 7 blocos + bloco H da empresa, com itens fixos, desativáveis e próprios no banco. |

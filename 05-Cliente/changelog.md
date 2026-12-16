@@ -18,3 +18,15 @@
 - 2026-12-16 · [Jean Borges Tavares] · **Decisão de infraestrutura**: o Supabase segue no **plano gratuito por enquanto**. Consequência registrada no `fase.md`: **sem backup automático**, o schema versionado é a única cópia fora do banco, e **toda migration nova passa a entrar versionada junto com a task**.
 - 2026-12-16 · [Jean Borges Tavares] · **F2-008 aprovada ☑** (Jean respondeu "ok"). Produção **v0.0.65 (ref 6e02a00)**. Duas entregas: (1) a triagem com abertura, cadastro e isolamento por fábrica, provada em 25 verificações (S601/S602) com sessão real — a correção que destravou foi a constraint de campos obrigatórios, que exigia pedido/produto/quantidade já na criação e tornava **impossível abrir triagem**; passou a exigir a partir de `cadastrado`; (2) **peso, transportadora e número do lacre como campos opcionais**, a pedido do Jean ("pode adicionar: Peso, transportadora, número do lacre" e em seguida "mas sem obrigatoriedade"). Três colunas novas (`weight`, `carrier_name`, `seal_number`), nenhuma delas nas regras `triage_campos_carga`/`triage_campos_descarga`; `carrier_name` é texto livre e ficou **separado de `carrier_company_id`**, que é o vínculo com empresa cadastrada. Provado: fecha sem os três, persiste com os três, e a obrigatoriedade antiga (carga sem produto) continua barrando. Conferido na tela de produção com a conta de logística. Migration versionada em `20261216000001_f2_008_campos_extras_triagem.sql`. Defeito meu: usei a classe CSS `sec-h`, que não existe no projeto, e troquei por `eyebrow`.
 - Próxima elegível: **F2-009** (RPC de estados da triagem e eventos, S605/S606) — plano apresentado, aguardando autorização.
+
+<<<BLOCO1>>>
+
+<<<BLOCO2>>>
+
+<<<BLOCO3>>>
+
+<<<BLOCO4>>>
+
+<<<BLOCO5>>>
+
+<<<BLOCO6>>>

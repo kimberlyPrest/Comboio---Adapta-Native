@@ -1,23 +1,34 @@
 # F2-018 — Telão da sala de espera
 
-**Data:** 17/12/2026 · **Produção:** https://login-posto-comboio-a8a05.goskip.app/telao · **Versão:** v0.0.92 · **ref:** `5cf9ba9`
+**Data:** 17/12/2026 · **Produção:** https://login-posto-comboio-a8a05.goskip.app/telao · **Versão:** v0.0.93 · **ref:** `49b4e0e`
 **SPEC:** [F2-04](../04_fase-atual/specs/spec-f2-04-portal-chamada-telao.md) · **Cenários:** S805, S808
 **Status:** ◐ em teste humano.
 
-## 1. A resposta que destravou
+## 1. As duas respostas que destravaram
 
-O Jean respondeu **"sim, tem monitor"** (17/12). Com o monitor confirmado, o telão deixou de ser hipótese: é uma tela de sistema aberta numa TV na parede da sala de espera.
+O Jean respondeu **"sim, tem monitor"** (17/12), e logo depois, sobre o conteúdo: **"a informação no monitor tem que ser completa, placa e nome do motorista"**.
 
-**A pergunta 2 continua aberta** — se pode aparecer o primeiro nome do motorista. Até a resposta, a tela mostra **só a placa**, que é a decisão conservadora que a própria SPEC fixa.
+As duas perguntas da SPEC-F2-04 estão fechadas:
+
+| Pergunta | Resposta |
+| --- | --- |
+| Existe TV/monitor na sala de espera? | **Sim** |
+| Pode aparecer o nome do motorista? | **Sim, junto com a placa** |
 
 ## 2. O que a tela faz
 
 - **Modo quiosque:** o perfil `display` abre a casca sem menu, sem topo e sem barra de baixo. Numa TV, a casca de um sistema de gestão era ruído.
-- **Quem foi chamado e para onde:** placa em corpo grande, a operação (**CARREGAR** / **DESCARREGAR**), a doca quando informada, a unidade e a hora da chamada.
+- **Quem foi chamado e para onde:** a **placa** em corpo grande e, logo abaixo, o **nome do motorista**; a operação (**CARREGAR** / **DESCARREGAR**), a doca quando informada, a unidade e a hora da chamada.
 - **A primeira chamada vem destacada** — é a que o motorista procura primeiro.
 - **Relógio no topo** e **rodapé com a hora da última atualização**: ninguém confia numa lista velha sem saber de quando ela é.
-- **Nada de dado pessoal**: sem nome de motorista, sem telefone, sem empresa, sem pagador.
+- **O que fica fora:** telefone, empresa, pagador e nota fiscal — isso é do aviso, não da parede. O nome serve para o motorista se reconhecer na tela, e para nada além disso.
 - **Atualiza a cada 15 s**. O Realtime da fase 4 troca isso por push.
+
+### De onde vem o nome
+
+`telao_chamadas` resolve o nome em duas camadas: primeiro o **cadastro** do motorista (quando a visita está vinculada a um `driver_id`), senão o **nome provisório** anotado pela portaria no check-in. Motorista sem cadastro também aparece — o telão não pode ficar mudo para quem entrou como provisório.
+
+Provado nos dois caminhos: `POR2N31 · Motorista Portal 2` (provisório) e `NOM3A45 · Motorista A (fixture)` (cadastro).
 
 ## 3. S805 — a rede caiu
 
@@ -31,7 +42,7 @@ Provado na tela publicada, derrubando o `fetch` do navegador:
 | Rede caiu | **a mesma lista** + `● Sem conexão — a lista acima é de 08:55. Tentando de novo…` (ponto âmbar) |
 | Rede voltou | volta ao estado normal, sem intervenção |
 
-A tela nunca apaga o que já sabia. Quem está sentado no pátio continua vendo a sua placa.
+A tela nunca apaga o que já sabia. Quem está sentado no pátio continua vendo a sua placa e o seu nome.
 
 ## 4. O selo da plataforma
 
@@ -58,8 +69,15 @@ O rodapé "Criado com o Skip" aparecia na TV — inaceitável numa tela que o cl
 | --- | --- |
 | Perfil `display` cai em `/telao` | ok |
 | Casca sem menu, topo e barra de baixo | ok (`temMenu: false`) |
-| Placa legível de longe | 76,8 px no monitor de teste |
+| Placa legível de longe | ~77 px no monitor de teste |
+| **Nome do motorista ao lado da placa** | ok nos dois caminhos (cadastro e provisório) |
+| Nome vem do cadastro quando existe | ok (`Motorista A (fixture)`) |
+| Nome vem do provisório quando não há cadastro | ok (`Motorista Portal 2`) |
 | Selo "Criado com o Skip" | escondido (`display: none`) |
 | Rede cai → lista continua, rodapé avisa | ok |
 | Rede volta → estado normal | ok |
-| Telão lê só placa/operação/destino/hora | provado na F2-015 (sem motorista, sem telefone) |
+| Telão continua sem telefone, empresa e pagador | ok (F2-015) |
+
+## 8. Migration
+
+`f2_018_telao_nome_motorista` — `telao_chamadas` passa a devolver `motorista` (cadastro → provisório).

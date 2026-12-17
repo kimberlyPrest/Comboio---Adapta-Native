@@ -3,7 +3,7 @@
 Atualizado em 17/12/2026.
 
 - **Fase 1 concluída (24/24).** Ata assinada pelo CEO em 28/10 ("usar com ajustes"), registrada em `05_entregas/fase-1/f1-024-piloto-aceite.md` (falta a assinatura do Raysson — administrativa).
-- **Fase 2 em andamento: 8 de 25 concluídas, 9 em andamento.**
+- **Fase 2 em andamento: 11 de 25 concluídas, 6 em andamento.**
   - **F2-001 ☑** (15/12): tipos gerados do banco real e proteção contra tela branca.
   - **F2-002 ☑** e **F2-003 ☑** (15/12): casca nova com menu lateral por perfil, uma URL por tela, busca fixa, barra inferior no celular, texto e placa legíveis.
   - **F2-004 ◐ / F2-005 ◐**: telas separadas e busca fixa entregues; falta a conferência final dos cards/barra de ações e o roteiro de usabilidade aprovado pelo cliente.
@@ -12,15 +12,17 @@ Atualizado em 17/12/2026.
   - **F2-008 ☑** (16/12, aprovada pelo Jean): abertura e cadastro da triagem, com **peso, transportadora e lacre opcionais**.
   - **F2-009 ☑** (16/12, aprovada pelo Jean): a triagem anda — estados só avançam pela função do banco, na ordem, com evento e idempotência.
   - **F2-015 ☑** (17/12, aprovada pelo Jean — "agora ficou certo"): **portal da fábrica** em `/fabrica`, com a fábrica chamando o veículo; as filas de chamada na tela da triagem; a máquina de estados ganhou a exceção estreita que deixa a fábrica chamar (papel `caller`).
+  - **F2-016 ☑** (17/12, aprovada pelo Jean): **chamada para carga/descarga**. Corrigido um defeito grave: o botão da logística chamava a transição direto e **sempre falhava**, porque o banco exige motivo e não havia campo para escrevê-lo. Agora abre gaveta com **motivo obrigatório** e doca opcional.
+  - **F2-018 ☑** (17/12, aprovada pelo Jean — "ok, está certo"): **telão da sala de espera** em `/telao`, modo quiosque, **placa + nome do motorista**, e a regra do S805 — se a rede cair a lista continua na tela com a hora dela no rodapé.
   - **F2-010 ◐ em teste**: a fila de trabalho da logística — por etapa, com o botão do próximo passo, ficha e cancelamento com motivo.
   - **F2-011 ◐ em teste**: o checklist virou **dado**. Modelo versionado por fábrica editável em `/checklist`.
   - **F2-012 ◐ em teste**: **checklist digital** — OK / Não conforme (exige nota) / Não se aplica, foto comprimida no celular em bucket privado.
   - **F2-013 ◐ em teste**: **decisão da fábrica** — recusar (triagem cancelada) ou liberar (triagem pronta), com motivo e autor. Aviso em dois textos, com WhatsApp e telefone prontos.
   - **F2-014 ◐ em teste**: **laudo imprimível** — folha A4 em `/laudo/:runId`, emitido na conclusão, versão nova substitui a anterior.
-  - **F2-016 ◐** e **F2-017 ◐**: chamada completa e filas — a base foi entregue junto com a F2-015; falta fechar a confirmação da doca e o roteiro formal das filas.
-  - **F2-018 ◐ em teste** (17/12): **telão da sala de espera** em `/telao`, modo quiosque, **placa + nome do motorista**, e a regra do S805 — se a rede cair a lista continua na tela com a hora dela no rodapé.
+  - **F2-017 ◐**: filas da logística — a base foi entregue junto com a F2-015; falta o roteiro formal de usabilidade.
 - **Duas perguntas da SPEC-F2-04 respondidas pelo Jean em 17/12**: existe monitor na sala de espera, e o telão mostra o nome do motorista.
-- **Produção em 17/12: v0.0.95 (ref a710532)** — `login-posto-comboio-a8a05.goskip.app`.
+- **Produção em 17/12: v0.0.96 (ref 34107fa)** — `login-posto-comboio-a8a05.goskip.app`.
+- **Próximo teste em andamento**: o Jean está percorrendo as etapas de dentro da triagem (cadastro, checklist no celular, decisão da fábrica, laudo e chamada).
 - **Próxima elegível: F2-019** (aviso manual ao motorista por WhatsApp) ou **F2-020** (parâmetros de preço e cálculo do acerto) — esta última abre o acerto à vista, que fecha a fase 2 com a F2-025.
 - **A fábrica já tem checklist próprio em papel, e o Jean não tem acesso a ele agora** (16/12). Não trava nada: quando chegar, entra por cadastro na tela `/checklist`.
 - **Telefone da fábrica é pré-requisito do aviso** (F2-013): `company_units.phone` existe, mas CMOC e Vale estão vazias.

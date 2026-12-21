@@ -1,27 +1,29 @@
-# F2-019 — Aviso manual ao motorista por WhatsApp
+# F2-019 — Aviso manual ao motorista por WhatsApp (por motorista, na linha da fila)
 
-**Data:** 21/12/2026 · **Produção:** https://login-posto-comboio-a8a05.goskip.app/triagem · **Versão:** v0.0.127 · **ref:** `ab0047b`
+**Data:** 21/12/2026 · **Produção:** https://login-posto-comboio-a8a05.goskip.app/triagem · **Versão:** v0.0.130 · **ref:** `d8f3dbe`
 **SPEC:** [F2-04](../04_fase-atual/specs/spec-f2-04-portal-chamada-telao.md) · **Critério:** CA-F2-04-04 · **Cenário:** S806
 **Status:** ◐ entregue, aguardando o teste do Jean.
 
-## 1. A decisão que fechou a dúvida
-
-Perguntei se nesta fase o envio era manual e o Jean respondeu:
+## 1. As duas decisões do Jean
 
 > "o perador que clica em enviar, por enquanto"
 
-Então **o sistema não dispara nada**. Ele monta a mensagem, abre o WhatsApp do próprio celular do operador com o texto pronto, e o operador aperta enviar. Disparo automático fica para quando houver WhatsApp Business API — que tem custo mensal e aprovação da Meta.
+> "o avisar tem que ser por motorista."
 
-## 2. O que passou a existir
+A primeira fechou o desenho de envio: **o sistema não dispara**. Monta a mensagem e abre o WhatsApp do celular do operador. A segunda corrigiu o meu recorte: a primeira versão tinha **um** botão por fila, ao lado de "Iniciar operação do 1º", e ele só servia ao primeiro colocado. Errado: cada motorista na fila precisa do dele.
 
-Na fila de carga e na de descarga, ao lado de **Iniciar operação do 1º**, existe **Avisar motorista**. O botão abre uma gaveta com:
+## 2. O que existe agora
 
-- **a mensagem pronta**, editável antes do envio;
-- **o número do motorista** visível;
+Em **cada linha** das duas filas, ao lado do nome do motorista, um botão **Avisar** (ícone de mensagem). Ele abre a gaveta do **motorista daquela linha**, com:
+
+- a mensagem pronta e editável;
+- o número do motorista;
 - **Enviar pelo WhatsApp** e **Ligar**;
-- o aviso de que **quem envia é o operador**, e que o registro prova que o aviso foi **aberto** — nunca que foi entregue ou lido.
+- o aviso de que quem envia é o operador.
 
-O texto segue a regra do Jean de 16/12 ("as informações concretas tudo com a logística"): motorista recebe só o essencial.
+O botão "**Iniciar operação do 1º**" continua separado, no rodapé do card, e continua agindo no primeiro — as duas ações não se misturam.
+
+O texto é curto e sem detalhe interno (sem pagador, sem nota de item, sem motivo):
 
 ```
 Olá, Carlos Motorista. O veículo placa LIB4H18 foi chamado para carregar
@@ -30,40 +32,51 @@ Local: Portaria.
 Por favor, siga para a operação. A logística da Comboio acompanha.
 ```
 
-Sem pagador, sem nota de item, sem motivo interno.
+## 3. Onde fica o registro
 
-## 3. Onde o aviso fica registrado
-
-Em **`triage_notices`** (tabela nova), não em `triage_events`: avisar não é mudança de estado da triagem, e gravar em `triage_events` seria mentir que o estado mudou. A tabela guarda **quem** avisou, **para qual número**, **por qual canal** e **o texto exato** que saiu — o que permite responder depois "o que foi dito a este motorista".
+`triage_notices` (tabela nova, migration `20261221000001`): quem avisou, para qual número, por qual canal, o texto exato e a hora. **Não** em `triage_events`, que guarda transição de estado — avisar não muda estado. O registro prova que o aviso foi **aberto**; a tela não afirma entrega nem leitura.
 
 ## 4. Provas
+
+### Interface isolada (jsdom, sem rede, sem credenciais, sem envio, sem escrita no banco) — 4 provas verdes
+
+| # | Prova |
+| --- | --- |
+| 1 | Carga e descarga: **um aviso por linha**, ordem de chamada preservada |
+| 2 | O aviso aponta o motorista **da linha clicada** — 2ª da carga, 2ª da descarga e volta à 1ª — com nome e placa corretos (não o primeiro da fila) |
+| 3 | Não existe aviso geral nem para quem não foi chamado; abrir a gaveta **não envia e não muda estado** |
+| 4 | "Iniciar operação do 1º" continua agindo no primeiro das duas filas |
+
+Scripts e arquivos em `tmp/f2-019/` (`prova.cjs`, `entrada.tsx`, `stubs.tsx`, `preparar.py`).
 
 ### Banco (com identidade real de cada perfil)
 
 | Prova | Resultado |
 | --- | --- |
-| Logística monta o aviso de veículo chamado | ok — placa, motorista, telefone, destino e texto corretos |
-| Veículo ainda não chamado (status `pronto`) | **negado** — "o veículo ainda não foi chamado — avise depois da chamada" |
-| **Caixa** tenta avisar | **negado** — "somente a logística ou a administração avisam o motorista" |
-| Registro grava o aviso | ok — `created_by` = usuário da logística, telefone e texto gravados |
-| Cobertura de telefone | **6 de 6 motoristas** com telefone cadastrado |
+| Logística monta o aviso de veículo chamado | ok — placa, motorista, telefone, destino e texto |
+| Veículo ainda **não chamado** | **negado** — "avise depois da chamada" |
+| **Caixa** tenta avisar | **negado** — só logística e administração |
+| Registro grava | ok — autor, número e texto |
+| Cobertura de telefone | 6 de 6 motoristas (dados de teste) |
 
-### Tela (prévia e produção)
+### Produção (v0.0.130)
 
 | Prova | Resultado |
 | --- | --- |
-| Botão nas duas filas | "Avisar motorista" em carga e descarga, ao lado de "Iniciar operação do 1º" |
-| Botões em 44 px (1440) e 46 px (celular) | ok, nenhum abaixo |
-| Gaveta abre com o texto montado | ok — texto com placa, empresa, unidade e destino |
-| **Clique em "Enviar pelo WhatsApp"** | **gravou no banco**: NOM3A45, canal `whatsapp`, telefone 6492222222, autor = logística, 18:41 |
-| Registro de teste apagado depois da prova | ok |
+| Avisos por linha | 4 linhas → **4 botões**, um em cada |
+| Nome em cada botão | Motorista A / Carlos Motorista / Motorista Liberado / Motorista Vale — todos certos |
+| Clique na **2ª linha** da carga (LIB4H18) | gaveta do **Carlos Motorista**, LIB4H18, telefone dele |
+| Altura do botão | 44 px no computador, 46 px no celular; nada cortado, sem rolagem lateral |
+| "Iniciar operação do 1º" | segue no rodapé, um por fila |
 
-## 5. Um defeito meu, corrigido
+## 5. Defeitos meus, corrigidos no caminho
 
-A gaveta nova nasceu com botão de **40 px**: a regra de 44 px só cobria as barras de ação do painel (`.need-r`, `.acts-i`, `.arow`, `.card-head`), não `.btn` solto dentro de gaveta. Corrigido com `min-height` em `.cb-app .btn` (44 px, 46 no celular) — agora **nenhum botão do sistema fica abaixo de 44 px**, em nenhuma tela.
+1. **Um aviso por fila** em vez de por motorista — o erro que o Jean apontou.
+2. O patch do Skip desalinhou a indentação do bloco e deixou a barra antiga no lugar; corrigido e conferido lendo o arquivo inteiro depois de gravar.
+3. Meus primeiros testes de interface davam falso negativo (comparavam o texto do `aria-label` inteiro com o nome, e no jsdom o clique precisa de `bubbles: true`). Corrigi o **teste**, não o componente.
 
 ## 6. Pendências
 
-- **O teste do Jean**: abrir a fila, clicar em Avisar motorista e conferir se o WhatsApp abre com o texto certo no celular dele.
-- **A F2-019 continua `◐`** até esse aceite.
-- **Telefone dos motoristas**: hoje 6 de 6 têm, mas são dados de teste. No uso real, motorista sem telefone **bloqueia o envio** com o motivo na tela — o cadastro precisa estar completo.
+- **O teste do Jean**: abrir a fila, tocar em Avisar na linha de um motorista que **não** seja o primeiro, e conferir que o WhatsApp abre com o nome e a placa dele.
+- **F2-019 continua `◐`** até esse aceite.
+- **Motorista sem telefone** bloqueia o envio com o motivo na tela.

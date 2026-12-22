@@ -41,3 +41,9 @@ Como executar: pegue a primeira task com todas as pré-condições `☑`. Antes 
 > **Nota de 22/12/2026 (F2-020, fechamento):** a numeração das versões pulava (1 → 3 → 4) porque o identificador interno é consumido por transação revertida — a tela e a auditoria passaram a numerar **sequencialmente**. Ao trocar a chave da auditoria para o número de exibição, duas versões diferentes podiam cair na **mesma chave**; corrigido com a **chave estável** (a PK), com a numeração só na tela. Migrações `20261222000001_f2_020_parametros_teste`, `20261222000002_f2_020_versao_sequencial` e `20261222165601_f2_020_chave_auditoria`. **Nenhuma tabela de cobrança ou pagamento**; nenhuma visita tocada.
 
 ## Fase 2 — Triagem, portal da fábrica e acerto à vista
+
+| ID | Task | Dono | SPEC | Critério | Recorte da prova | Evidência esperada | Pré-condições | Status |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| F2-001 | Registrar a F1-024; *error boundary* e tipos gerados (L7, L9) | Implementação | [F2-01](specs/spec-f2-01-layout-usabilidade.md) | CA-F2-01-01 | S502/S505 | Erro forçado mostra mensagem + build falhando com campo errado | — | ☑ 15/12/2026 |
+| F2-002 | `AppShell` das telas logadas (L1, L8) | Implementação | [F2-01](specs/spec-f2-01-layout-usabilidade.md) | CA-F2-01-04 | S503 | Conferência no código (L1, L8) | F2-001 | ☑ 15/12/2026 |
+| F2-003 | Escala de texto e placa (L2, L3) | Implementação | [F2-01](specs/spec-f2-01-layout-usabilidade.md) | CA-F2-01-04 | S503 | Busca no código (L2) | F2-002 | ☑ 15/12/2026 |

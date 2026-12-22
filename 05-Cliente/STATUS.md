@@ -17,6 +17,7 @@ Atualizado em 22/12/2026.
   - **F2-018 ☑** (17/12 e 21/12, aprovada pelo Jean — "ok, está certo"): **telão da sala de espera** em `/telao`, modo quiosque, **placa + nome do motorista**, e a regra do S805 — se a rede cair a lista continua na tela com a hora dela no rodapé.
   - **F2-019 ☑** (21/12, aprovada pelo Jean — "ok, aprovado"): **aviso manual ao motorista** por WhatsApp, na linha de cada motorista, com registro em `triage_notices`.
   - **F2-020 ☑** (22/12, aprovada pelo Jean — "ok"): **parâmetros de preço e cálculo do acerto** — diária, triagem e tolerância editáveis em `/configuracoes`, versionados com autor; cálculo no banco (2 h grátis, 25 h = 2 diárias, triagem substitui a estadia) e simulador sem placa nem visita. Versão exibida 1, 2, 3 e chave de auditoria estável. **Sem cobrança real**: nenhuma tabela de cobrança ou pagamento. Prévia v0.0.133 (ref `83837b5`); produção segue `d8f3dbe`.
+  - **Perfil de gerência ☑** (22/12, testado pelo Jean): papel `manager` no banco, no menu, no convite (Edge Function v8) e no app; gerência entra no Pátio, Triagem, Agenda, Empresas e Motoristas, **sem Equipe, Configurações e tarifas** (só administração). Pré-requisito da F2-021.
   - **F2-010 ◐ em teste**: a fila de trabalho da logística — por etapa, com o botão do próximo passo, ficha e cancelamento com motivo.
   - **F2-011 ◐ em teste**: o checklist virou **dado**. Modelo versionado por fábrica editável em `/checklist`.
   - **F2-012 ◐ em teste**: **checklist digital** — OK / Não conforme (exige nota) / Não se aplica, foto comprimida no celular em bucket privado.
@@ -24,9 +25,9 @@ Atualizado em 22/12/2026.
   - **F2-014 ◐ em teste**: **laudo imprimível** — folha A4 em `/laudo/:runId`, emitido na conclusão, versão nova substitui a anterior.
   - **F2-005 ◐**: roteiro de usabilidade entregue, aguardando teste.
 - **Duas perguntas da SPEC-F2-04 respondidas pelo Jean em 17/12**: existe monitor na sala de espera, e o telão mostra o nome do motorista.
-- **Produção em 17/12: v0.0.96 (ref 34107fa)** — `login-posto-comboio-a8a05.goskip.app`. Desde então a produção recebeu as publicações até a **v0.0.130 (ref `d8f3dbe`)**; a F2-020 está só na prévia.
+- **Produção em 17/12: v0.0.96 (ref 34107fa)** — `login-posto-comboio-a8a05.goskip.app`. Desde então a produção recebeu as publicações até a **v0.0.130 (ref `d8f3dbe`)**; a F2-020 e a gerência estão só na prévia.
 - **Próximo teste em andamento**: o Jean está percorrendo as etapas de dentro da triagem (cadastro, checklist no celular, decisão da fábrica, laudo e chamada).
-- **Próxima elegível: F2-021** (quitação à vista, "a faturar", isenção e exceção), que abre o acerto à vista com o abono de pernoite já desenhado e aprovado pelo Jean para teste. **Trava**: o app não tem perfil de gerência, e a liberação do abono é da gerência (DC-17).
+- **Próxima elegível: F2-021** (quitação à vista, "a faturar", isenção e exceção), que abre o acerto à vista com o abono de pernoite já decidido (DC-14 a DC-17). **Trava removida em 22/12**: o perfil de **gerência** existe (v0.0.135 ref `aa2b590`, prévia) e a conta `rayson@comboiologistica.com.br` está ativa como gerência; teste do Jean: "ok, efetuado o teste". Falta só a autorização para abrir a task.
 - **A fábrica já tem checklist próprio em papel, e o Jean não tem acesso a ele agora** (16/12). Não trava nada: quando chegar, entra por cadastro na tela `/checklist`.
 - **Telefone da fábrica é pré-requisito do aviso** (F2-013): `company_units.phone` existe, mas CMOC e Vale estão vazias.
 - **Plano do Supabase: GRATUITO** (decisão do Jean, 16/12). Consequência: **sem backup automático** — o schema versionado é a única cópia fora do banco.

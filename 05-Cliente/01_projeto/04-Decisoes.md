@@ -1,6 +1,6 @@
 # Registro de decisões e pendências
 
-Atualizado em 10/11/2026. Respostas novas do cliente entram na tabela "Respostas registradas durante a execução", com data e task.
+Atualizado em 22/12/2026. Respostas novas do cliente entram na tabela "Respostas registradas durante a execução", com data e task.
 
 ## Decidido
 
@@ -17,6 +17,8 @@ Atualizado em 10/11/2026. Respostas novas do cliente entram na tabela "Respostas
 | DC-09 | Capacidade de 500 caminhões, 100 carros e 100 motos; alerta acima de 90%, sem bloqueio. (ex-D6) | Documento do cliente de 26/09 |
 | DC-10 | Ajustes de layout pedidos em 28/10 entram como primeira leva da fase 2. | Call de acompanhamento de 28/10 |
 | DC-11 | Cadastro do motorista exige verificação presencial (antifraude). | Consultoria de 29/09 |
+| DC-12 | **O valor da diária é campo editável**, alterado pela própria Comboio sem publicar versão nova do sistema. Cada alteração cria uma **versão de parâmetro** com autor e hora; cobrança já registrada **não muda** (usa a versão vigente no momento do cálculo). | Jean, 22/12/2026 |
+| DC-13 | **Depois de 2 h de permanência cobra-se a diária inteira**, sem cobrança por hora. (fecha a D7 junto com a resposta de 22/12) | Jean, 22/12/2026 |
 
 ## A validar (o agente pergunta na task indicada)
 
@@ -25,7 +27,7 @@ Atualizado em 10/11/2026. Respostas novas do cliente entram na tabela "Respostas
 | D1 | Política de confirmação/cota das previsões de estacionamento. | — (sem investimento novo em previsões) |
 | D3 | Ativação de motorista sem e-mail. | — |
 | D5 | Atraso, no-show e reprogramação. | — |
-| D7 | Estadia: 25 h = 1 ou 2 estadias? Valores R$ 80 / R$ 100 / 2 h; moto paga igual? | F2-020 |
+| ~~D7~~ | ~~Estadia: 25 h = 1 ou 2 estadias? Valores R$ 80 / R$ 100 / 2 h; moto paga igual?~~ **Respondida em 22/12/2026** — ver "Respostas registradas". | F2-020 |
 | D8 | Fornecedor, câmera, interface e custos AWS. | Fase 5 |
 | D9 | Checklist real de cada fábrica; retenção das fotos. | F2-011, F2-012 |
 | D10 | Base legal, retenção e papéis no tratamento biométrico. | Fase 5 |
@@ -37,6 +39,6 @@ Atualizado em 10/11/2026. Respostas novas do cliente entram na tabela "Respostas
 
 | Data | ID | Resposta | Quem respondeu | Task |
 | --- | --- | --- | --- | --- |
-| — | — | — | — | — |
+| 22/12/2026 | D7 | **25 h = 2 diárias.** A segunda começa assim que a permanência passar de 24 h no pátio (`subtract_tolerance=false`). As 2 h grátis são tolerância para não cobrar, não desconto no tempo total. O valor da diária fica em campo editável (DC-12); os valores iniciais seguem o documento de 26/09 (R$ 80 a diária, R$ 100 a triagem, 2 h de tolerância). | Jean | F2-020 |
 
 Regra de trabalho: até a validação, seguir o padrão escrito em cada pergunta da SPEC. Não converter pendência em funcionalidade por suposição.

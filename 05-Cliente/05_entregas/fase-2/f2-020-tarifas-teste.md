@@ -1,28 +1,44 @@
 # F2-020 — Tarifas do Pátio em simulação
 
-**Data:** 22/12/2026 · **Situação:** entregue em prévia, aguardando teste humano. Não concluir nem publicar em produção antes do aceite e da autorização correspondente.
+**Data:** 22/12/2026 · **Situação:** implementada e provada na prévia; **aguardando o aceite do Jean**. Não publicar em produção nem ativar cobrança sem autorização.
 
-- **Prévia:** https://login-posto-comboio-a8a05--preview.goskip.app/configuracoes — v0.0.131, ref `792f265`. A versão publicada do aplicativo continua `d8f3dbe`.
-- **Escopo autorizado:** parâmetros de teste editáveis, cálculo versionado, sem cobrança real. `Configuracoes` em `src/app/pages/Equipe.tsx` inclui `src/app/pages/TarifasPatio.tsx`. Migração versionada no projeto Skip: `supabase/migrations/20261222000001_f2_020_parametros_teste.sql`, observada no histórico Supabase como `20261222000001`.
-- **Comportamento:** Administração ativa edita diária, triagem e tolerância em minutos. Salvar cria versão e auditoria com autor, hora e valores anterior/novo. Sem alteração não duplica; edição concorrente não sobrescreve valores novos. O simulador não recebe placa nem ID de visita e não chama checkout.
-- **Regra:** com 120 minutos de tolerância e diária de R$ 80, 2h00 → R$ 0; 2h01 → R$ 80; 24h00 → R$ 80; 24h01 e 25h → R$ 160; 48h01 → R$ 240. Triagem de 30h → R$ 100, sem diária. A tolerância não é subtraída do tempo total.
+- **Prévia:** https://login-posto-comboio-a8a05--preview.goskip.app/configuracoes — v0.0.133, ref `83837b5`. Produção do app continua `d8f3dbe`.
+- **Escopo:** parâmetros de teste editáveis, cálculo versionado, sem cobrança real. Estado final: **diária R$ 80,00**, triagem R$ 100,00, tolerância 120 min, 3 versões de histórico, **0 tabelas de cobrança/pagamento**.
+- **Migrações:** `20261222000001_f2_020_parametros_teste` (tabela + funções) e `20261222000002_f2_020_versao_sequencial` (numeração). Ambas versionadas no projeto Skip e aplicadas.
+
+## Comportamento entregue
+
+- Administração ativa edita diária, triagem e tolerância em minutos; a rota `/configuracoes` já é restrita a admin.
+- Salvar cria versão com autor, hora e valores anterior/novo; nada é sobrescrito.
+- Sem alteração não duplica versão; edição concorrente é recusada com "outra pessoa já alterou".
+- Campo inválido mostra o erro **no próprio campo**, devolve o foco e não grava.
+- O simulador não recebe placa nem ID de visita e **não chama checkout**.
+- **Versão exibida é sequencial.** O `version` é identity e uma transação revertida deixava buraco (1 → 3 → 4). A tela e a auditoria passaram a numerar pela posição na sequência, mantendo a ordem real.
+
+## Regra validada na tela
+
+| Permanência | Diária R$ 80 | Com R$ 90 (teste) |
+| --- | --- | --- |
+| 2h00 | R$ 0 | — |
+| 2h01 | R$ 80 | — |
+| 25h | R$ 160 (2 diárias) | **R$ 180 (2 diárias)** |
+| Triagem 25h | R$ 100, sem diária | R$ 100 |
 
 ## Evidências
 
-- PGlite local: 1 caso RED de baseline e 20 verificações após a migração, cobrindo S901–S905, S910, bordas com precisão de microssegundos, permissões, histórico, concorrência, auditoria, validação e reversão.
-- Interface isolada: 5 verificações em jsdom, usando o componente real e respostas do banco simuladas, incluindo erro de gravação e edição com vírgula decimal.
-- Supabase: prova com perfis existentes, sem credenciais no script. A edição de teste e a respectiva auditoria foram revertidas. Confirmados cálculo de borda, uso da versão vigente, valor histórico, negativa ao Caixa, versão inicial preservada, ausência de `visit_charges` e `payments` e definição de `check_out_visit` idêntica antes/depois. Visitas: 0 abertas e 10 encerradas antes do teste humano.
-- Skip: configuração, análise estática, build e integrações passaram; a plataforma não executou suíte própria. O arquivo JavaScript servido pela prévia contém a seção Tarifas do Pátio e a chamada ao simulador. A interação autenticada no navegador ainda é o teste de aceite.
-- Se a prévia precisar recuar, voltar ao front anterior: a migração é aditiva e não é chamada pelo app operacional. Manter as versões de tarifa e a auditoria, sem apagar dados.
+- **Na prévia, autenticado como Administração:** 2h00 = R$ 0; 2h01 = R$ 80/1 diária; diária alterada para R$ 90 e salva; 25h = R$ 180/2 diárias; triagem 25h = R$ 100; campo "-5" recusado com foco devolvido e sem nova versão; diária restaurada para R$ 80 (versão 3); histórico mostrando as 3 versões com autor.
+- **PGlite local:** 20 verificações pós-migração (S901–S905, S910, bordas de microssegundo, permissões, concorrência, auditoria, validação, reversão) + **9 provas da numeração sequencial**, inclusive o caso de identity com buraco.
+- **Supabase, transação revertida:** cálculo, edição, auditoria, bloqueio ao Caixa e impressão digital de `check_out_visit` idêntica antes/depois (`84ec00bf26e63c259379a4a1ec133812`).
+- **Skip:** setup, análise estática, build e integrações verdes em v0.0.133.
 
-## Roteiro de aceite
+## O que falhou no caminho
 
-1. Entrar na prévia com perfil Administração; atualizar com Ctrl+F5 e abrir Configurações → Tarifas do Pátio. Ver a faixa de período de teste, diária R$ 80, triagem R$ 100 e tolerância 120 minutos.
-2. Simular 2h00 e 2h01 sem triagem. Esperar R$ 0 e R$ 80.
-3. Simular 25h sem triagem. Esperar 2 diárias e R$ 160.
-4. Alterar só a diária para R$ 90, salvar e simular 25h novamente: R$ 180. Conferir no histórico que R$ 80 continua na versão anterior. Voltar a diária para R$ 80 ao final; a volta gera nova versão, sem apagar histórico.
-5. Opcional: em perfil Caixa, Configurações não deve abrir. Nenhum passo altera visita, quita ou libera saída.
+- **Senha do cofre desatualizada:** quatro tentativas recusadas; o banco mostrava acesso às 11:32 com outra senha. Resolvido com troca direta na conta de Administração e entrega da senha ao Jean.
+- **Migração fora de lugar:** a segunda migração foi salva só no diretório local e não chegou ao projeto; corrigido gravando em `supabase/migrations/` e observando as duas no histórico.
+- **`create or replace` mudando tipo de retorno:** o Postgres recusa; a função passou a ser derrubada e recriada.
 
-## Requisito de negócio recebido durante a entrega — abono de pernoite
+## Pendências
 
-Jean, 22/12: serviço realizado no Posto ou abastecimento no Posto pode justificar abono do valor do pernoite. Não há decisão nova de isenção automática, limite de diárias, quais serviços qualificam, nem alçada operacional. Isso não muda a tarifa-base da F2-020. Para o desenho do acerto, avaliar abono separado do valor original, com registro de motivo, comprovante, responsável e saldo; não aplicar à triagem por suposição. Conciliar o recorte com a isenção da F2-021 e com o crédito por abastecimento já especificado na F3-04, sem duplicar benefício nem trocar o mínimo/validade por inferência. Aguardar definição e autorização antes de implementar o abono.
+1. **Aceite do Jean** na prévia (ou confirmação de que o teste acima basta).
+2. **Publicar em produção** só com autorização — a F2-020 não exige cobrança real.
+3. **Perfil de gerência** não existe no app; o abono depende dele (DC-17).

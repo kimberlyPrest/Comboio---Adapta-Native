@@ -78,3 +78,20 @@ Como executar: pegue a primeira task com todas as pré-condições `☑`. Antes 
 | F3-002 | Cadastro comercial e opt-in | Implementação | [F3-01](specs/spec-f3-01-comercial-verificacao-consentimento.md) | CA-F3-01-02 | S1002 | Testes | F3-001 | ☐ |
 | F3-003 | Painel comercial | Implementação | [F3-01](specs/spec-f3-01-comercial-verificacao-consentimento.md) | CA-F3-01-03 | S1003 | Conferência | F3-002 | ☐ |
 | F3-004 | Cadastro rápido à vista no caixa | Implementação | [F3-02](specs/spec-f3-02-contratos-bloqueio.md) | CA-F3-02-01 | S1101 | Testes | F2-024 | ☐ |
+| F3-005 | Contratos, garantias e prazo | Implementação | [F3-02](specs/spec-f3-02-contratos-bloqueio.md) | CA-F3-02-02 | S1102 | Testes | F3-004 | ☐ |
+| F3-006 | Aprovação do CEO e limite de crédito | Implementação | [F3-02](specs/spec-f3-02-contratos-bloqueio.md) | CA-F3-02-03 | S1103 | Testes | F3-005 | ☐ |
+| F3-007 | Bloqueio e liberação de placa | Implementação | [F3-02](specs/spec-f3-02-contratos-bloqueio.md) | CA-F3-02-04 | S1104 | Testes | F3-006 | ☐ |
+| F3-008 | Fatura do período | Implementação | [F3-03](specs/spec-f3-03-faturas-pendencias.md) | CA-F3-03-01 | S1201 | Testes | F3-007 | ☐ |
+| F3-009 | Fatura por item e envio | Implementação | [F3-03](specs/spec-f3-03-faturas-pendencias.md) | CA-F3-03-02 | S1202 | Testes | F3-008 | ☐ |
+| F3-010 | Ajuste e cancelamento de fatura | Implementação | [F3-03](specs/spec-f3-03-faturas-pendencias.md) | CA-F3-03-03 | S1203 | Testes | F3-009 | ☐ |
+| F3-011 | Baixa de pagamento | Implementação | [F3-03](specs/spec-f3-03-faturas-pendencias.md) | CA-F3-03-04 | S1204 | Testes | F3-010 | ☐ |
+| F3-012 | Pendências e atraso | Implementação | [F3-03](specs/spec-f3-03-faturas-pendencias.md) | CA-F3-03-05 | S1205 | Testes | F3-011 | ☐ |
+| F3-013 | Bonificação por abastecimento | Implementação | [F3-04](specs/spec-f3-04-bonificacao-painel-aceite.md) | CA-F3-04-01 | S1301 | Testes | F3-012 | ☐ |
+| F3-014 | Crédito de bonificação e validade | Implementação | [F3-04](specs/spec-f3-04-bonificacao-painel-aceite.md) | CA-F3-04-02 | S1302 | Testes | F3-013 | ☐ |
+| F3-015 | Painel de gestão | Implementação | [F3-04](specs/spec-f3-04-bonificacao-painel-aceite.md) | CA-F3-04-03 | S1303 | Conferência | F3-014 | ☐ |
+| F3-016 | Segurança e regressão da fase 3 | Implementação | [F3-04](specs/spec-f3-04-bonificacao-painel-aceite.md) | CA-F3-04-04 | S1304 | Relatório + restore | F3-015 | ☐ |
+| F3-017 | Piloto e aceite da fase 3 | Operação Comboio | [F3-04](specs/spec-f3-04-bonificacao-painel-aceite.md) | CA-F3-04-05 | S1305 | Ata com pendências | F3-016 | ☐ |
+
+---
+
+Cenário definido antes do build Skip; prova verde no Supabase e no navegador; status só muda com a evidência ligada ao ID. Toda migration nova fica versionada em `supabase/migrations/` do repo de código. Falha de teste, decisão estrutural nova ou dependência externa não resolvida mantém `☐`.

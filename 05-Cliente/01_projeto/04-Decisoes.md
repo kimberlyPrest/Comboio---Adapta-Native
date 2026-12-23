@@ -1,6 +1,6 @@
 # Registro de decisões e pendências
 
-Atualizado em 22/12/2026. Respostas novas do cliente entram na tabela "Respostas registradas durante a execução", com data e task.
+Atualizado em 23/12/2026. Respostas novas do cliente entram na tabela "Respostas registradas durante a execução", com data e task.
 
 ## Decidido
 
@@ -50,5 +50,7 @@ Atualizado em 22/12/2026. Respostas novas do cliente entram na tabela "Respostas
 | 22/12/2026 | Abono | **Teto de 1 diária por visita, não acumulativa.** Abastecimento ou serviço no Posto abona no máximo 1 diária por visita; dois eventos na mesma visita não somam. Exigido lastro de histórico com autoria em todo abono (DC-14). | Jean | F2-021 |
 | 22/12/2026 | D14 | **Abono manual**: um campo para valor e outro para observação, preenchidos por quem atende. Sem lista fechada de serviços (DC-15). | Jean | F2-021 |
 | 22/12/2026 | D15 | **A gerência libera o abono**, sem passar pelo CEO, porque o lançamento gera auditoria com autoria (DC-17). Antes disso o Jean tinha pedido aprovação do CEO (DC-16); mudou no mesmo dia. **A auditoria precisa de filtros** para conferir liberações. | Jean | F2-021 |
+| 23/12/2026 | Quitação e comprovante | **Toda quitação é feita exclusivamente pelo caixa**, tanto da estadia quanto da triagem. A logística não recebe nem registra quitação. O comprovante impresso deve **descrever o que foi pago**, distinguindo diária(s) de pátio de taxa de triagem. | Jean | F2-021 |
+| 23/12/2026 | Isenção e abono | **Somente o perfil de gerência** pode conceder isenção ou liberar abono de diária. **Motivo obrigatório nos dois casos**, com responsável e horário na auditoria. Esta decisão retira a Administração da alçada prevista na redação anterior da SPEC e da nota de abono. O teto de 1 diária por visita, não acumulativa, permanece para o abono. | Jean | F2-021 |
 
 Regra de trabalho: até a validação, seguir o padrão escrito em cada pergunta da SPEC. Não converter pendência em funcionalidade por suposição.

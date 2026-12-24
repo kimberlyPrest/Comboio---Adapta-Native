@@ -13,3 +13,4 @@
 - 2026-10-16T10:40:00-03:00 · task F1-007 · capturado · AP-2026-10-16-1040-fixtures-com-cadeia-completa.md
 - 2026-12-22T13:51:02-03:00 · task F2-020 · capturado · AP-2026-12-22-1351-identificador-auditoria.md
 - 2026-12-22T17:42:00-03:00 · task F2-020 · sem sinal reutilizável · a segunda lição (arquivo grande truncado ao gravar) já está registrada no aprendizado da F2-006 e na memória do assistente
+- 2026-12-24T08:00:00-03:00 · task F2-021 · capturado · AP-2026-12-24-0800-sql-ordem-tabelas-antes-funcoes.md

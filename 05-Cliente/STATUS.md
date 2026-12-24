@@ -1,9 +1,9 @@
 # Status da pasta do cliente
 
-Atualizado em 22/12/2026.
+Atualizado em 23/12/2026.
 
 - **Fase 1 concluída (24/24).** Ata assinada pelo CEO em 28/10 ("usar com ajustes"), registrada em `05_entregas/fase-1/f1-024-piloto-aceite.md` (falta a assinatura do Raysson — administrativa).
-- **Fase 2 em andamento: 12 de 25 concluídas (48%), 6 em andamento.**
+- **Fase 2 em andamento: 15 de 25 concluídas (60%), 6 em andamento.**
   - **F2-001 ☑** (15/12): tipos gerados do banco real e proteção contra tela branca.
   - **F2-002 ☑** e **F2-003 ☑** (15/12): casca nova com menu lateral por perfil, uma URL por tela, busca fixa, barra inferior no celular, texto e placa legíveis.
   - **F2-004 ☑** (21/12) e **F2-005 ◐**: cards e barra de ações medidos (44 px, Cancelar em "Mais ações"); falta o roteiro de usabilidade aprovado pelo cliente.
@@ -17,6 +17,7 @@ Atualizado em 22/12/2026.
   - **F2-018 ☑** (17/12 e 21/12, aprovada pelo Jean — "ok, está certo"): **telão da sala de espera** em `/telao`, modo quiosque, **placa + nome do motorista**, e a regra do S805 — se a rede cair a lista continua na tela com a hora dela no rodapé.
   - **F2-019 ☑** (21/12, aprovada pelo Jean — "ok, aprovado"): **aviso manual ao motorista** por WhatsApp, na linha de cada motorista, com registro em `triage_notices`.
   - **F2-020 ☑** (22/12, aprovada pelo Jean — "ok"): **parâmetros de preço e cálculo do acerto** — diária, triagem e tolerância editáveis em `/configuracoes`, versionados com autor; cálculo no banco (2 h grátis, 25 h = 2 diárias, triagem substitui a estadia) e simulador sem placa nem visita. Versão exibida 1, 2, 3 e chave de auditoria estável. **Sem cobrança real**: nenhuma tabela de cobrança ou pagamento. Prévia v0.0.133 (ref `83837b5`); produção segue `d8f3dbe`.
+  - **F2-021 ☑** (23/12, aprovada pelo Jean — "está aprovado"): **acerto de saída com dois recibos não fiscais**. O caixa quita em uma única forma de pagamento; a gerência isenta ou abona (1 diária por visita, motivo obrigatório impresso com o autorizador); todo acréscimo de serviço entra no saldo. Recibo de entrada na cabine (placa, data e hora, sem valor) e recibo de caixa (serviços, abono, total, forma, operador), em 80 mm, com segunda via e histórico por placa. **Sem cobrança real**: prévia isolada (Skip `92085`, v0.0.3 ref `aaf30bc`), nada no Supabase, produção segue `d8f3dbe`. Falta o totem da cabine (hardware) e o aval do contador para limpeza/banho.
   - **Perfil de gerência ☑** (22/12, testado pelo Jean): papel `manager` no banco, no menu, no convite (Edge Function v8) e no app; gerência entra no Pátio, Triagem, Agenda, Empresas e Motoristas, **sem Equipe, Configurações e tarifas** (só administração). Pré-requisito da F2-021.
   - **F2-010 ◐ em teste**: a fila de trabalho da logística — por etapa, com o botão do próximo passo, ficha e cancelamento com motivo.
   - **F2-011 ◐ em teste**: o checklist virou **dado**. Modelo versionado por fábrica editável em `/checklist`.

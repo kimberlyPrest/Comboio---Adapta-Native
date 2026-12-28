@@ -2,6 +2,7 @@
 
 ## 28/12/2026 — F2-022: saída condicionada ao acerto (prévia)
 
+- 2026-12-28 · DEBUG F2-022: aviso de saldo sobrevive à quitação quando a revisão já tinha recusado a saída → recusa antiga ficou no estado da tela → corrigido somente na prévia v0.0.14 `097c73a`. Evidência em `06_notas/debug/debug-2026-12-28-aviso-saldo-apos-pix.md`. Teste humano pendente.
 - 2026-12-28 · [Jean Borges Tavares] · **F2-022 autorizada por ele — "Autorizo implementar a F2-022 somente na prévia, com a liberação a faturar exclusiva da Gerência."** Implementada **só na prévia `92085`** (v0.0.12 `5dceea7`, corrigida na v0.0.13 `f7403f4`). Produção do Pátio segue `d8f3dbe`.
 - 2026-12-28 · [Jean Borges Tavares] · **Regra:** a **saída passou a ser registrada pela Gerência** (Movimentações → Controle de saída). O Caixa quita e a visita **continua no pátio**; a tela dele deixou de prometer saída automática. **Saldo em aberto bloqueia a saída** (S908) com mensagem, conferido no banco e não por botão escondido.
 - 2026-12-28 · [Jean Borges Tavares] · **A faturar é exclusivo da Gerência**, e só na triagem com fábrica pagadora: exige crédito aprovado e garantia real do cenário, autoriza uma única vez, **não lança pagamento** e não substitui a aprovação de crédito. A exceção continua existindo, com motivo e autor visíveis na fila, e **não vale para fábrica pagadora** — o banco recusa quitação ou exceção do Caixa nesse caso.

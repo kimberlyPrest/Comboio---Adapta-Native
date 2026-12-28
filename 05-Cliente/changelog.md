@@ -1,5 +1,16 @@
 # Histórico do pacote do cliente
 
+## 28/12/2026 — F2-022: saída condicionada ao acerto (prévia)
+
+- 2026-12-28 · [Jean Borges Tavares] · **F2-022 autorizada por ele — "Autorizo implementar a F2-022 somente na prévia, com a liberação a faturar exclusiva da Gerência."** Implementada **só na prévia `92085`** (v0.0.12 `5dceea7`, corrigida na v0.0.13 `f7403f4`). Produção do Pátio segue `d8f3dbe`.
+- 2026-12-28 · [Jean Borges Tavares] · **Regra:** a **saída passou a ser registrada pela Gerência** (Movimentações → Controle de saída). O Caixa quita e a visita **continua no pátio**; a tela dele deixou de prometer saída automática. **Saldo em aberto bloqueia a saída** (S908) com mensagem, conferido no banco e não por botão escondido.
+- 2026-12-28 · [Jean Borges Tavares] · **A faturar é exclusivo da Gerência**, e só na triagem com fábrica pagadora: exige crédito aprovado e garantia real do cenário, autoriza uma única vez, **não lança pagamento** e não substitui a aprovação de crédito. A exceção continua existindo, com motivo e autor visíveis na fila, e **não vale para fábrica pagadora** — o banco recusa quitação ou exceção do Caixa nesse caso.
+- 2026-12-28 · [Jean Borges Tavares] · **Defeito encontrado por ele no teste:** a Gerência continuava vendo "saldo em aberto" depois do Pix. Causa: o laboratório abria um banco por aba; a quitação ficava gravada, mas a outra aba lia a própria cópia. Corrigido com **um banco por origem** (worker compartilhado, mesmo armazenamento, dados preservados) e sinal de escrita entre abas. Registro em `06_notas/debug/debug-2026-12-28-duas-abas.md`.
+- 2026-12-28 · [Jean Borges Tavares] · **Defeitos de mesa corrigidos antes da entrega:** o `skip_file_patch` voltou a falhar em silêncio em arquivos minificados (botão "Revisar exceção" e aviso de fábrica pagadora sumiram) — passou-se a editar por script e conferir o arquivo publicado; e uma tolerância vencida podia liberar saldo zero antigo — agora o banco recalcula e manda reabrir o acerto no Caixa.
+- 2026-12-28 · [Jean Borges Tavares] · **Provado:** 13 verificações de banco da F2-022 (alçadas, S908 sem criar registro, idempotência da saída, faturar sem pagamento, exceção com motivo, tolerância vencida), 24 da F2-021 e 11 da impressão; 13 provas de tela da F2-021, 10 da impressão, 10 no link da F2-022 e 4 de duas abas.
+- 2026-12-28 · [Jean Borges Tavares] · **Fora:** nada vai para produção enquanto o Supabase não tiver `visit_charges`/`payments` e tela de caixa — ligar a trava antes pararia caminhão real. Crédito e garantia das fábricas são **simulados** no cenário; a tela não aciona cancela.
+- Progresso da fase 2: **15 de 25 (60%)** — a F2-022 está em teste humano.
+
 ## 28/12/2026 — F2-021: impressão do pátio aprovada
 
 - 2026-12-28 · [Jean Borges Tavares] · **Impressão aprovada — "Ok, autorizado e aprovado." (10:51).** Entregue com as três decisões que ele tomou em formulário: **não fiscal** (estacionamento é serviço, LC 116 item 11.01 — a impressora fiscal não emite NFS-e), **A4 pela janela do navegador** (sem serviço instalado no PC do caixa; `chrome.printing` só existe no ChromeOS) e **cupom automático da cabine adiado** para quando o totem e a leitora de placa existirem.

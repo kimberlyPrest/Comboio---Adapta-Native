@@ -19,3 +19,4 @@
 - 2026-12-28T09:30:00-03:00 · task F2-021 · capturado · AP-2026-12-24-0800-sql-ordem-tabelas-antes-funcoes.md (fechamento: função antiga de mesmo nome capturando a chamada nova e placa fixa no recibo — mesmo AP)
 - 2026-12-28T14:20:00-03:00 · task F2-022 · capturado · AP-2026-12-28-1420-um-banco-por-origem.md
 - 2026-12-28T14:57:39-03:00 · task F2-022 · capturado · AP-2026-12-28-1457-aviso-deve-acompanhar-o-estado.md
+- 2026-12-28T16:05:00-03:00 · task F2-022 · capturado · AP-2026-12-28-1605-decisao-nao-pertence-ao-equipamento.md

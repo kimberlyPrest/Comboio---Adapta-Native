@@ -1,5 +1,15 @@
 # Histórico do pacote do cliente
 
+## 28/12/2026 — F2-021: impressão do pátio aprovada
+
+- 2026-12-28 · [Jean Borges Tavares] · **Impressão aprovada — "Ok, autorizado e aprovado." (10:51).** Entregue com as três decisões que ele tomou em formulário: **não fiscal** (estacionamento é serviço, LC 116 item 11.01 — a impressora fiscal não emite NFS-e), **A4 pela janela do navegador** (sem serviço instalado no PC do caixa; `chrome.printing` só existe no ChromeOS) e **cupom automático da cabine adiado** para quando o totem e a leitora de placa existirem.
+- 2026-12-28 · [Jean Borges Tavares] · **O que a tela passou a fazer:** quatro ações por documento — **Imprimir cupom térmico** (80 mm), **Imprimir em A4**, **Visualizar documento** e **Salvar em PDF** — no cupom de entrada e no comprovante de saída; e a aba Relatórios da gerência ganhou o **relatório A4** com período, placa e forma.
+- 2026-12-28 · [Jean Borges Tavares] · **Regras de impressão, todas provadas:** imprimir **não** cria entrada, baixa, saída ou pagamento; a **1ª impressão carimba** o documento (`impresso_em`) e a **2ª vira segunda via** com `original` apontando a 1ª, repetindo os dados — pedir de novo devolve **a mesma**, nunca uma terceira; a original nunca é reescrita; o horário sai com **seis casas de segundo**, lido do banco, sem arredondar; o **caixa** emite os dois comprovantes e a **gerência** só lê o relatório (comprovante de saída é recusado a ela no banco).
+- 2026-12-28 · [Jean Borges Tavares] · **Defeito de tela corrigido na entrega:** a aba Relatórios empilhava os blocos da amostra inteira (R$ 500,00) ao lado do relatório filtrado (R$ 190,00) — dois totais na mesma tela. Agora a aba tem **uma fonte só**.
+- 2026-12-28 · [Jean Borges Tavares] · **Provado:** 11 verificações de banco (PGlite) — hora exata com fuso, 1ª via na entrada, quitação R$ 190,00 com serviço, 2ª via idempotente e sem novo evento, gerência recusada no comprovante, relatório somando o total recebido, filtros inválidos recusados — e **9 de tela no link publicado**: quatro ações, A4 com os campos, segunda via marcada, URL cruzada recusada, relatório com totais, 360/768/1440 px sem rolagem e zero erro de JavaScript.
+- 2026-12-28 · [Jean Borges Tavares] · **Onde está:** prévia `92085`, **v0.0.9 `aee8914`** e **v0.0.10 `9565a31`**. Produção do Pátio segue `d8f3dbe`. **Limite assumido com ele:** impressão física em térmica e em A4 e a escolha de destino por formato **não foram testadas** — não há impressora fora do Posto; esse teste fecha no equipamento dele.
+- Progresso da fase 2: **15 de 25 (60%)** — a impressão é extensão da F2-021, não task nova da fase. Próxima elegível: **F2-022**, pausada a pedido do Jean.
+
 ## 28/12/2026 — F2-021: fechamento definitivo (ambientes de Caixa e Gerência)
 
 - 2026-12-28 · [Jean Borges Tavares] · **Task F2-021 fechada — "Pode fechar a F2-021, está aprovado".** O 1º aceite foi em 24/12 ("está aprovado"), sobre a prévia isolada v0.0.3; a entrega evoluiu para **ambientes separados de Caixa e Gerência** e o fechamento ocorre na **v0.0.8 ref `6880def`** (Skip `92085`).

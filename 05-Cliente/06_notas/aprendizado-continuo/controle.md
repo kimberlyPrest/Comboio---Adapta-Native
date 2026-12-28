@@ -14,3 +14,4 @@
 - 2026-12-22T13:51:02-03:00 · task F2-020 · capturado · AP-2026-12-22-1351-identificador-auditoria.md
 - 2026-12-22T17:42:00-03:00 · task F2-020 · sem sinal reutilizável · a segunda lição (arquivo grande truncado ao gravar) já está registrada no aprendizado da F2-006 e na memória do assistente
 - 2026-12-24T08:00:00-03:00 · task F2-021 · capturado · AP-2026-12-24-0800-sql-ordem-tabelas-antes-funcoes.md
+- 2026-12-28T09:30:00-03:00 · task F2-021 · capturado · AP-2026-12-24-0800-sql-ordem-tabelas-antes-funcoes.md (fechamento: função antiga de mesmo nome capturando a chamada nova e placa fixa no recibo — mesmo AP)

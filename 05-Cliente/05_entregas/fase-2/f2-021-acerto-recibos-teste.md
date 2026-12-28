@@ -39,6 +39,16 @@
 
 Em 24/12 foi aplicada uma camada visual nova (preto e laranja, menu lateral) na v0.0.6 `0b82e6d`, aprovada em amostra. **A pedido do Jean, o visual da v0.0.5 foi restaurado em 28/12 (v0.0.7 `0cc70c2`)** e a camada ficou arquivada, fora do app. A v0.0.8 `6880def` removeu o bloco de contas de teste da tela de entrada — ele existia só na prévia e nunca no app real.
 
+## Impressão (28/12/2026 — aprovada: "Ok, autorizado e aprovado.")
+
+- **Quatro ações por documento**: Imprimir cupom térmico (80 mm), Imprimir em A4, Visualizar documento e Salvar em PDF — tanto no **cupom de entrada** quanto no **comprovante de saída**.
+- **Horário exato**: seis casas de segundo, lidas do banco (`f2_021_instante`), sem arredondar — o mesmo texto na tela e no papel.
+- **Segunda via identificada**: a 1ª impressão carimba o documento; a 2ª cria uma via nova com `original` apontando a primeira, repetindo placa, valores, forma e horário. Pedir de novo devolve **a mesma** via — nunca uma terceira — e nada é lançado em cobrança, evento ou pagamento.
+- **Relatório A4 da gerência**: período, placa e forma filtrados **no banco**, com totais, subtotal por forma e cabeçalho repetido na paginação. A aba Relatórios passou a ter uma fonte só (antes misturava o recorte filtrado com os blocos da amostra inteira).
+- **Decisões do Jean**: comprovante **não fiscal**; A4 pela **janela do navegador**; **cupom automático da cabine** só quando o totem e a leitora de placa existirem.
+- **Provado**: 11 verificações de banco e 9 de tela **no link publicado**. **Não testado**: impressão física em térmica e A4 e a escolha de destino por formato — fecha no equipamento do Posto.
+- **Versão**: prévia `92085`, v0.0.10 `9565a31`; produção segue `d8f3dbe`.
+
 ## Duas correções de mesa
 
 - O Skip **recusa gravar o `vite.config.ts`** do projeto novo; sem ele o PGlite não carrega. Resolvido carregando o banco local por **import dinâmico do pacote publicado**, e a prévia funciona sem essa configuração.

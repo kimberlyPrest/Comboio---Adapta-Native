@@ -1,5 +1,17 @@
 # Histórico do pacote do cliente
 
+## 28/12/2026 — F2-021: fechamento definitivo (ambientes de Caixa e Gerência)
+
+- 2026-12-28 · [Jean Borges Tavares] · **Task F2-021 fechada — "Pode fechar a F2-021, está aprovado".** O 1º aceite foi em 24/12 ("está aprovado"), sobre a prévia isolada v0.0.3; a entrega evoluiu para **ambientes separados de Caixa e Gerência** e o fechamento ocorre na **v0.0.8 ref `6880def`** (Skip `92085`).
+- 2026-12-28 · [Jean Borges Tavares] · **Segregação decidida por ele em 24/12:** o caixa vê **todos** os veículos do pátio e recebe em uma forma; a gerência vê painel, movimentações, relatórios e histórico, e é a única que isenta ou abona. **Acesso pelo perfil do login** — URL do outro ambiente é recusada **pela função no banco**, não por botão escondido, e não existe seletor de perfil no produto.
+- 2026-12-28 · [Jean Borges Tavares] · **Regras preservadas:** acerto preso ao **ID da visita** (a mesma placa tem várias passagens); histórico só com placa completa, somente leitura e só de visitas encerradas; pátio e histórico claramente separados; caixa não abona, gerência não quita.
+- 2026-12-28 · [Jean Borges Tavares] · **Provado:** 24 verificações de banco (PGlite) e 13 de tela (Chromium), mais 20 combinações de 320 a 1440 px sem corte, sobreposição, rolagem horizontal ou alvo abaixo de 44 px. Fluxo inteiro refeito no link: 4 no pátio → ABC1D23 25 h = R$ 160 → limpeza R$ 30 = R$ 190 → Pix → recibo com **TOTAL PAGO R$ 190,00**; gerência com painel e abono de TST4E26 com motivo; `/gerencia` como caixa e `/caixa` como gerência recusados.
+- 2026-12-28 · [Jean Borges Tavares] · **Revisão visual tentada e revertida:** em 24/12 foi aplicada uma camada nova (preto e laranja, menu lateral) na v0.0.6 `0b82e6d`, aprovada em amostra; **a pedido do Jean o visual da v0.0.5 foi restaurado** em 28/12 (v0.0.7 `0cc70c2`) e a camada ficou arquivada, fora do app. A v0.0.8 `6880def` removeu o bloco "Contas de teste" da entrada — ele existia **só na prévia** e nunca no app real (conferido em produção).
+- 2026-12-28 · [Jean Borges Tavares] · **Dois defeitos de mesa corrigidos:** a função antiga `f2_021_abrir(text)` continuava no projeto e capturava a chamada por visita ("Selecione um cenário de teste") — removida com `drop function`; e o acerto e os recibos liam placa e horário de **texto fixo** na função, agora vindos da visita.
+- 2026-12-28 · [Jean Borges Tavares] · **Onde está:** prévia `92085`, v0.0.8 `6880def`. **Zero gravação no Supabase; nenhuma visita real tocada; produção do Pátio segue `d8f3dbe`.**
+- 2026-12-28 · [Jean Borges Tavares] · **Fora da F2-021:** totem e impressora da cabine (hardware não comprado); aval do contador para limpeza/banho; D16/D17 do abono pendente na saída; a tela ainda **não chama** `check_out_visit` — a trava da cancela é a **F2-022**. Publicar em produção é a F2-025, com autorização.
+- Progresso da fase 2: **15 de 25 (60%)**. Próxima elegível: **F2-022** (check-out condicionado ao acerto), **pausada a pedido do Jean**; retomar exige pedido novo.
+
 ## 23/12/2026 — F2-021: acerto de saída com os dois recibos
 
 - 2026-12-23 · [Jean Borges Tavares] · **Task F2-021 aprovada — "está aprovado".** Acerto de saída completo: quitação à vista, "a faturar" (fábrica pagadora), isenção e exceção, com a gerência como única quem isenta ou abona.

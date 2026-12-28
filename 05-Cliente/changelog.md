@@ -1,5 +1,14 @@
 # Histórico do pacote do cliente
 
+## 28/12/2026 — F2-022: a saída é registrada pela cancela, não pela Gerência
+
+- 2026-12-28 · [Jean Borges Tavares] · **Correção de fluxo dele — "esse registro da saída tem que ser feita pela cancela, do mesmo modo para entrar" e "a cancela não altera a decisão da gerência".** O botão de registro manual saiu do painel da Gerência; a saída passou a depender da **passagem confirmada** no simulador isolado. Só na prévia `92085`, versão **v0.0.15 `d5bd104`**; produção do Pátio segue `d8f3dbe`.
+- 2026-12-28 · [Jean Borges Tavares] · **Como ficou:** o **Caixa** quita; a **Gerência** é a única que autoriza **A faturar** (crédito aprovado e garantia real); a **cancela** lê a placa, mostra a condição e só encerra a visita na **passagem confirmada**, com horário do banco. Abrir a barreira não registra nada, e a passagem **não altera** quitação, isenção, exceção ou A faturar — nem valor, pagador ou recibo.
+- 2026-12-28 · [Jean Borges Tavares] · **Bloqueios provados:** saldo em aberto, fábrica pagadora sem autorização, fábrica sem crédito/garantia, visita sem acerto, placa inválida ou desconhecida, passagem sem leitura, leitura vencida e sinal já usado em outra visita. Em todos, a visita continua no pátio e nada é gravado.
+- 2026-12-28 · [Jean Borges Tavares] · **Provado:** 10 verificações de banco (antes: a Gerência encerrava sem leitura — RED; depois: só a passagem encerra) e 7 de tela no link publicado, com Caixa, Gerência e cancela em abas separadas — Pix de R$ 160 refletido sem encerrar, passagem encerrando, reenvio conservando o horário e o total, e FBR1A51 saindo A faturar sem virar recebimento. Regressões: 24 de banco da F2-021, 11 da impressão, 13 de tela e 20 combinações de largura.
+- 2026-12-28 · [Jean Borges Tavares] · **Fora:** integração física com o equipamento (hardware não comprado; Raysson confirma com o instalador como a passagem é sinalizada) e a abertura automática da barreira. O simulador é ferramenta de teste e **não** é a integração.
+- Progresso da fase 2: **15 de 25 (60%)** — a F2-022 está em teste humano.
+
 ## 28/12/2026 — F2-022: saída condicionada ao acerto (prévia)
 
 - 2026-12-28 · DEBUG F2-022: aviso de saldo sobrevive à quitação quando a revisão já tinha recusado a saída → recusa antiga ficou no estado da tela → corrigido somente na prévia v0.0.14 `097c73a`. Evidência em `06_notas/debug/debug-2026-12-28-aviso-saldo-apos-pix.md`. Teste humano pendente.

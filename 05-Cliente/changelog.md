@@ -1,5 +1,11 @@
 # Histórico do pacote do cliente
 
+## 29/12/2026 (2) — F2-022: reiniciar dados de teste passou a abrir base nova
+- 2026-12-29 · [Jean Borges Tavares] · **Teste travado de novo:** a TST2F14 aparecia como "Visita nº 049 · Encerrada", com saída em 28/12 e quitação de R$ 480,00 em Pix. A placa não estava no Caixa porque já havia saído — e o botão de reiniciar não mudava a base que o navegador usava.
+- 2026-12-29 · [Jean Borges Tavares] · **Causa:** apagar a base com outras abas da prévia abertas não se confirmava, e o app seguia na base antiga. Duas tentativas anteriores (v0.0.27 `f5d6c91` e v0.0.30 `5735ded`) falharam por isso.
+- 2026-12-29 · [Jean Borges Tavares] · **Correção na prévia v0.0.31 `fd064b3`:** reiniciar passa a valer uma base nova (`f2021-geracao-ambientes` em `localStorage`), semeada do zero pelo worker; a antiga é abandonada. A tela só confirma depois de consultar a base nova e achar a TST2F14 nela.
+- 2026-12-29 · [Jean Borges Tavares] · **Provado no link, com Caixa e Portaria abertos:** Caixa lista TST2F14 com R$ 160,00 → quitação não tira a placa → Portaria confirma a saída e a placa sai → reiniciar abre base nova e TST2F14 volta com R$ 160,00. Gerência carrega o painel com FBR1A51 e a rota do Caixa continua negada para ela.
+- Progresso da fase 2: **15 de 25 (60%)** — F2-022 segue em teste humano.
 ## 29/12/2026 — F2-022: operação sem cancela e reinício dos dados de teste
 - 2026-12-29 · [Jean Borges Tavares] · **Direção:** não instalar cancelas agora; o Pátio opera com o operador interno digitando a placa, e o projeto fica pronto para receber o equipamento depois sem refazer o fluxo.
 - 2026-12-29 · [Jean Borges Tavares] · **Teste travado na fase 2:** "a placa foi quitada ontem". Causa: a prévia guarda o banco fictício no próprio navegador e a quitação de ontem continuava lá — o teste não tinha como voltar ao estado inicial. Não era defeito das regras.

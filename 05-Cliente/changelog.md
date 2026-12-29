@@ -1,5 +1,12 @@
 # Histórico do pacote do cliente
 
+## 29/12/2026 — F2-022: operação sem cancela e reinício dos dados de teste
+- 2026-12-29 · [Jean Borges Tavares] · **Direção:** não instalar cancelas agora; o Pátio opera com o operador interno digitando a placa, e o projeto fica pronto para receber o equipamento depois sem refazer o fluxo.
+- 2026-12-29 · [Jean Borges Tavares] · **Teste travado na fase 2:** "a placa foi quitada ontem". Causa: a prévia guarda o banco fictício no próprio navegador e a quitação de ontem continuava lá — o teste não tinha como voltar ao estado inicial. Não era defeito das regras.
+- 2026-12-29 · [Jean Borges Tavares] · **Corrigido na prévia v0.0.27 `f5d6c91`:** botão **Reiniciar dados de teste** na entrada. Apaga só o banco fictício do navegador (IndexedDB) e recarrega com as placas de ensaio, sem quitação e sem acerto aberto. Não toca em produção nem em base real.
+- 2026-12-29 · [Jean Borges Tavares] · **Provado no link:** quitação registrada → reiniciar → TST2F14 volta em aberto com R$ 160,00; sem erro de página. Antes disso, 8 verificações de tela do fluxo manual já tinham passado (perfis isolados, entrada com cupom, bloqueio por saldo, bloqueio por impedimento operacional, quitação sem encerrar, saída encerrando e atualizando Caixa/Gerência, A faturar preservado).
+- Progresso da fase 2: **15 de 25 (60%)** — a F2-022 segue em teste humano; não concluída.
+
 ## 28/12/2026 — F2-022: a Portaria manual funciona sem cancela (prévia)
 - 2026-12-28 · [Jean Borges Tavares] · **Autorizado:** "Autorizo implementar na prévia da F2-022 o fluxo manual de entrada e saída pela Portaria, sem equipamento e sem alterar as regras do Caixa e da Gerência." Implementado **só na prévia `92085`**, versão final v0.0.25 `fe0ba96`. Produção do Pátio segue `d8f3dbe`.
 - 2026-12-28 · [Jean Borges Tavares] · **DEBUG (tela "Entrando…" sem fim):** a prévia não criava `f2_021_teste.impedimentos_f2022` e a biblioteca do banco não repassava a falha de inicialização, então o login esperava para sempre. Causa raiz: a prévia roda os SQLs com outro formato de arquivo e quatro arquivos (`f2022Cancela.sql`, `f2021Impressao.sql`, `f2021Worker.ts`, `f2021Db.ts`) tinham ficado sem as alterações. Corrigido na prévia; a inicialização agora falha com mensagem em 20 s em vez de travar. Evidência em `06_notas/debug/debug-2026-12-28-portaria-entrando-sem-fim.md`.

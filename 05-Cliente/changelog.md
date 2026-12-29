@@ -1,5 +1,11 @@
 # Histórico do pacote do cliente
 
+## 28/12/2026 — F2-022: a Portaria manual funciona sem cancela (prévia)
+- 2026-12-28 · [Jean Borges Tavares] · **Autorizado:** "Autorizo implementar na prévia da F2-022 o fluxo manual de entrada e saída pela Portaria, sem equipamento e sem alterar as regras do Caixa e da Gerência." Implementado **só na prévia `92085`**, versão final v0.0.25 `fe0ba96`. Produção do Pátio segue `d8f3dbe`.
+- 2026-12-28 · [Jean Borges Tavares] · **DEBUG (tela "Entrando…" sem fim):** a prévia não criava `f2_021_teste.impedimentos_f2022` e a biblioteca do banco não repassava a falha de inicialização, então o login esperava para sempre. Causa raiz: a prévia roda os SQLs com outro formato de arquivo e quatro arquivos (`f2022Cancela.sql`, `f2021Impressao.sql`, `f2021Worker.ts`, `f2021Db.ts`) tinham ficado sem as alterações. Corrigido na prévia; a inicialização agora falha com mensagem em 20 s em vez de travar. Evidência em `06_notas/debug/debug-2026-12-28-portaria-entrando-sem-fim.md`.
+- 2026-12-28 · [Jean Borges Tavares] · **Provado no link da prévia:** 8 verificações de tela — perfis isolados (Caixa e Gerência recusados na Portaria, e o contrário), entrada manual com cupom e veículo no Caixa, placa já no pátio sem nova entrada, bloqueio por saldo, bloqueio por pendência operacional, quitação sem encerrar, saída confirmada encerrando e atualizando Caixa e Gerência, A faturar preservado. No laboratório: 11 provas de banco da Portaria + 9 de tela, 11 da impressão, 13 da F2-022 e 24 dos ambientes.
+- Progresso da fase 2: **15 de 25 (60%)** — a F2-022 segue em teste humano; não concluída.
+
 ## 28/12/2026 — F2-022: a saída é registrada pela cancela, não pela Gerência
 
 - 2026-12-28 · [Jean Borges Tavares] · **Correção de fluxo dele — "esse registro da saída tem que ser feita pela cancela, do mesmo modo para entrar" e "a cancela não altera a decisão da gerência".** O botão de registro manual saiu do painel da Gerência; a saída passou a depender da **passagem confirmada** no simulador isolado. Só na prévia `92085`, versão **v0.0.15 `d5bd104`**; produção do Pátio segue `d8f3dbe`.
